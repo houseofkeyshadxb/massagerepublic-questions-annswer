@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becky Massage Republic – Quick Answer Copier</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #0b0810;
+      color: #f0e0f0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+    .container { max-width: 800px; width:100%; }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #ff88aa;
+      margin-bottom: 0.3rem;
+    }
+    .sub {
+      text-align: center;
+      color: #c0a0c0;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+    .qa-card {
+      background: rgba(20,15,25,0.9);
+      border: 1px solid #3a2a3a;
+      border-radius: 16px;
+      padding: 1.3rem;
+      margin-bottom: 1.2rem;
+      transition: 0.2s;
+    }
+    .qa-card:hover { border-color: #ff88aa; }
+    .question {
+      font-weight: 600;
+      color: #ffaa88;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+    .answer {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #e0d0e0;
+      margin-bottom: 0.8rem;
+      white-space: pre-wrap;
+    }
+    .btn-row { display: flex; justify-content: flex-end; }
+    .copy-btn {
+      background: #ff88aa;
+      border: none;
+      color: #1a0c1a;
+      padding: 0.45rem 1.2rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .copy-btn:hover { background: #ffaacc; }
+    .copy-btn.copied { background: #4caf50; color: #fff; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>💬 Becky's Massage Republic Replies</h1>
+  <p class="sub">Click <strong>Copy Answer</strong> next to each reply, then paste into MR. One‑click, no typing.</p>
+
+  <!-- QA Cards dynamically generated -->
+  <div id="qa-list"></div>
+</div>
+
+<script>
+  // Questions and answers in the exact order of the pending list
+  const qaData = [
+    {
+      question: "Question from Lukas1995: Hey Hottie – Can I Creampie you?",
+      answer: "Mmm, you want to leave your hot load deep inside my tight little pussy, Daddy? I love being filled up – it makes me feel owned. But I’m also a safety‑first slut. Before any bareback creampie, we do a quick, private HIV test together (tiny finger‑prick, results in under 10 minutes). I test right alongside you. If you’re okay with that, you can flood my womb anytime you book your session. 💦🩺"
+    },
+    {
+      question: "Question from Coco919: Can you scat in my mouth then pegging me with scat in mouth",
+      answer: "That’s an extremely filthy fantasy, and I adore advanced toilet training. Having me push my soft, warm shit into your mouth while I fuck your ass with a strap‑on? That’s full surrender, and I offer it only for experienced slaves who understand the ritual. Safety is still key – we use barriers for scat play and discuss limits thoroughly. This isn’t a first‑date thing; you need to earn that level of depravity. Submit properly first, then we can explore the dirtiest corners of your mind. 🖤"
+    },
+    {
+      question: "Question from rajr52185: Any plans to visit India..plz let's me no",
+      answer: "Not yet, sweetie. Right now I’m busy being Dubai’s filthiest little cumdump – and business is booming. But I do travel internationally when a generous patron books me for a full trip (flights, accommodation, and a tribute). If you really want me in India, sponsor my tour. Otherwise, you know where my wet holes live in JVC. 😉"
+    },
+    {
+      question: "Question from Bankai: Hi babe is there any friend for threesome like you where we can do everything without condom, ass to mouth and pussy to mouth possible & video recording available?",
+      answer: "You want the ultimate dirty threesome with no limits? Good, because I have a girlfriend (Mistress Keysha) who can join and turn your fantasy into a filthy reality. Everything you listed – bareback A2M, P2M, recording – is available with the right screening. We both require our rapid HIV test (10‑minute finger‑prick) so we can all fuck raw with peace of mind. Video recording adds a small fee. When you’re ready to be the star of your own triple‑X movie, book the duo and I’ll bring her to play. 🎥💦"
+    },
+    {
+      question: "Question from Claude94: Did you change your number? I have sent WhatsApp but the message is not delivered",
+      answer: "No, babe – same number, same slut. Maybe the tech gods were jealous. Try again or send me a message here and I’ll give you the direct booking link. I’m still in Dubai, still dripping wet, and still waiting for your cock. Let’s fix this so you can finally hear my voice moaning your name. 😘"
+    },
+    {
+      question: "Question from AN9000: Can i be your slave and you pee on my face ?",
+      answer: "You want to be my human toilet, Master? Kneel beneath me and let my warm, golden stream splash over your face, into your mouth, marking you as my property. I adore golden shower worship – it’s the ultimate act of submission. You’ll be my good little urinal while I look down and smile. Ready to drink every drop? Book a session and I’ll put you under my stream. 🚿👅"
+    },
+    {
+      question: "Question from rajr52185: When are you coming to India please Plan soon as possible..",
+      answer: "I know you’re thirsty for me in India. Until I schedule an international tour, you can always fly me out for a private booking. Otherwise, keep an eye on my profile – I announce travel plans when a tour is fully sponsored. In the meantime, you know where to find the sluttiest, wettest holes in JVC. 😜"
+    },
+    {
+      question: "Question from alexxxpauly: Hey babe. Can i have 1 hr session with only deep french kisses and licking? no fucking needed.",
+      answer: "An entire hour of deep, passionate French kissing and licking? That’s so intimate and hot – I love being worshipped with a tongue. You can devour my mouth, my neck, my whole body, and I’ll kiss you like the desperate slut I am. 1 hour of pure connection is 1,500 AED. Just tell me when you want to taste me, and I’ll be ready to melt into your arms. 💋"
+    },
+    {
+      question: "Question from shelputri9: Can you come to India. We plan accordingly",
+      answer: "Not yet, darling. I’m holding down Dubai’s JVC with my soundproof apartment and insatiable appetite. If you’re serious about planning my visit, we can discuss a fully‑sponsored travel arrangement. Until then, you’re always welcome to fly here and experience my warm mouth and tight holes in person. ✈️"
+    },
+    {
+      question: "Question from johnwickk1250: Babe, would you take my cum in your mouth and then kiss me passionately, sharing it with me and letting me taste my cum",
+      answer: "Oh, that’s absolutely delicious. I want you to unload your thick, salty cum into my mouth, and then I’ll crawl up and give you the deepest, sloppiest French kiss, pushing your own seed back onto your tongue. It’s one of my favorite games – sharing your essence while our tongues battle. As always, bare fluid play requires our rapid HIV test (10‑minute finger‑prick), so we can swap cum without worry. Ready to taste yourself on my lips? 😋💋"
+    }
+  ];
+
+  const qaList = document.getElementById('qa-list');
+
+  qaData.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'qa-card';
+
+    const questionEl = document.createElement('div');
+    questionEl.className = 'question';
+    questionEl.textContent = item.question;
+
+    const answerEl = document.createElement('div');
+    answerEl.className = 'answer';
+    answerEl.textContent = item.answer;
+
+    const btnRow = document.createElement('div');
+    btnRow.className = 'btn-row';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.className = 'copy-btn';
+    copyBtn.textContent = '📋 Copy Answer';
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(item.answer).then(() => {
+        copyBtn.textContent = '✅ Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = '📋 Copy Answer';
+          copyBtn.classList.remove('copied');
+        }, 2000);
+      }).catch(() => {
+        alert('Copy failed. Please copy manually.');
+      });
+    });
+
+    btnRow.appendChild(copyBtn);
+    card.appendChild(questionEl);
+    card.appendChild(answerEl);
+    card.appendChild(btnRow);
+    qaList.appendChild(card);
+  });
+</script>
+</body>
+</html>
